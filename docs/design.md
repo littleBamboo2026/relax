@@ -256,7 +256,8 @@ T_in    = T_out + (Q_int + Q_solar) / H_total
 | GET | `/api/rooms/{id}` | 单个房间详情（含陈设与通风参数） |
 | POST | `/api/comfort/simulate` | `{season, overrides:{room_id:{wall_u_scale, window_open_ratio, mech_ach}}}` → 与 `/api/comfort` 同结构 |
 
-错误：未知季节/房间返回 404，非法参数返回 400，响应体均为 `{"error": "..."}`。
+错误：未知季节/房间/路径返回 404，非法参数返回 400，已知路径但方法不匹配返回 405，
+响应体均为 `{"error": "..."}`。
 
 ## 9. 前端结构
 

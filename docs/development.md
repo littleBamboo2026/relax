@@ -8,10 +8,14 @@
 |---|---|---|
 | Python | 3.10+（只用标准库） | 3.14.9 |
 | SQLite | 3.35+ | 3.53.1 |
-| Node | 仅用于一次性获取 three.js | 26.12.1 |
+| Node | 获取 three.js、运行前端无头检查 | 26.12.1 |
 | 浏览器 | 支持 WebGL 最佳，否则自动降级 2D | — |
 
 **零第三方 Python 依赖**：不需要 `pip install`，不需要虚拟环境。
+
+前端无头检查（`tests/test_frontend_dom.py`）需要 jsdom：`npm install`。
+若镜像源拒绝远程包（`EALLOWREMOTE`），改用官方源：
+`npm install --registry=https://registry.npmjs.org/`。未安装 jsdom 时该用例会跳过。
 
 ## 2. 目录结构
 
@@ -35,8 +39,14 @@ relax/
 │   ├── js/{api.js, app.js, scene3d.js, plan2d.js, palette.js}
 │   └── vendor/three.module.min.js
 ├── data/relax.db          运行时生成（.gitignore）
-├── tests/{__init__.py, test_seed.py, test_comfort.py, test_api.py, test_server.py}
+├── tests/
+│   ├── test_seed.py / test_comfort.py / test_api.py / test_server.py
+│   ├── test_frontend.py           驱动 check_villa3d.mjs（3D 场景图）
+│   ├── test_frontend_dom.py       驱动 check_frontend_dom.mjs（jsdom 页面交互）
+│   ├── check_villa3d.mjs          Node：场景图构建/拆解/着色/季节/隔离
+│   └── check_frontend_dom.mjs     Node + jsdom：启动 app.js 并驱动 UI
 ├── scripts/run.sh         一键启动
+├── package.json           仅用于前端无头检查（devDependency: jsdom）
 └── .gitignore
 ```
 
