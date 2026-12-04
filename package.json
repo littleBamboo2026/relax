@@ -1,0 +1,14 @@
+{
+  "name": "relax",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "3D holiday villa teardown with a seasonal comfort model (SQLite + stdlib Python + Three.js)",
+  "scripts": {
+    "start": "python3 -m backend.server",
+    "test": "python3 -m unittest discover -s tests -v"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.1"
+  }
+}

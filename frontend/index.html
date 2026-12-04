@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>relax · 度假别墅拆解图</title>
+  <link rel="stylesheet" href="css/app.css">
+  <script>
+    window.__errors = [];
+    window.addEventListener('error', (event) => {
+      window.__errors.push(String(event.message || event.error || 'error'));
+    });
+    window.addEventListener('unhandledrejection', (event) => {
+      window.__errors.push(String(event.reason));
+    });
+  </script>
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <header>
+      <h1>relax</h1>
+      <p class="sub">3 层 · 6 室 · 3 阳台 · 前后院</p>
+    </header>
+
+    <section>
+      <h2>季节</h2>
+      <div id="season-buttons" class="seg" role="group" aria-label="季节"></div>
+      <p id="season-info" class="hint"></p>
+    </section>
+
+    <section>
+      <h2>着色指标</h2>
+      <div id="metric-buttons" class="seg" role="group" aria-label="着色指标">
+        <button type="button" data-metric="comfort">综合舒适度</button>
+        <button type="button" data-metric="temp">温度分</button>
+        <button type="button" data-metric="insulation">保暖分</button>
+        <button type="button" data-metric="ventilation">通风分</button>
+      </div>
+      <div id="legend">
+        <span class="legend-bar"></span>
+        <span class="legend-labels"><span>0 差</span><span>50</span><span>100 好</span></span>
+      </div>
+    </section>
+
+    <section>
+      <h2>拆解</h2>
+      <input type="range" id="explode" min="0" max="100" step="1" value="0" aria-label="拆解程度">
+      <div class="row">
+        <button type="button" id="btn-explode-all">全部拆开</button>
+        <button type="button" id="btn-reset">复原</button>
+      </div>
+      <label class="check"><input type="checkbox" id="toggle-isolate"> 拆开选中房间</label>
+      <label class="check"><input type="checkbox" id="toggle-labels" checked> 显示房间标签</label>
+    </section>
+
+    <section>
+      <h2>视图</h2>
+      <div class="seg" role="group" aria-label="视图">
+        <button type="button" id="view-3d">3D 拆解图</button>
+        <button type="button" id="view-2d">2D 平面图</button>
+      </div>
+      <p id="view-note" class="hint"></p>
+    </section>
+
+    <section id="summary-section">
+      <h2>本季汇总</h2>
+      <div id="summary" class="summary"></div>
+    </section>
+  </aside>
+
+  <main id="stage">
+    <div id="view-root"></div>
+    <div id="labels"></div>
+    <div id="banner" hidden></div>
+  </main>
+
+  <aside id="panel">
+    <h2 id="panel-title">房间详情</h2>
+    <div id="panel-body">
+      <p class="hint">点击任意房间查看温度、保暖、通风与陈设。</p>
+    </div>
+  </aside>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
